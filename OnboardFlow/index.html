@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnboardFlow: Onboarding and offboarding checklists with due dates and progress in Sheets</title>
+<meta name="description" content="Start onboarding or offboarding in one click: OnboardFlow creates every task from your checklist with due dates, tracks progress and shows what is overdue.">
+<link rel="icon" href="assets/icon-128.png">
+<style>:root{--accent:hsl(355 65% 42%);--bg:#ffffff;--fg:#1d2330;--muted:#5b6475;--card:#f5f7fa;--line:#e3e7ee;--code:#eef1f6}
+@media (prefers-color-scheme:dark){:root{--bg:#11141a;--fg:#e8ebf1;--muted:#a3abba;--card:#1a1f28;--line:#2a313d;--code:#232a35}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+a{color:var(--accent)}@media (prefers-color-scheme:dark){a{color:color-mix(in srgb,var(--accent) 55%,#fff)}}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+header.top a.home{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:600}
+header.top nav{margin-left:auto;display:flex;gap:18px;font-size:15px}header.top nav a{color:var(--muted);text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr;gap:28px;padding:48px 0 24px}
+@media(min-width:820px){.hero{grid-template-columns:1.05fr .95fr;align-items:center}}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:12px 0}.hero p.lead{font-size:19px;color:var(--muted);margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn[aria-disabled=true]{opacity:.7;cursor:default}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}.shot img{display:block;width:100%;height:auto}
+section{padding:28px 0;border-top:1px solid var(--line)}section h2{font-size:24px;margin:0 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+code{background:var(--code);padding:2px 6px;border-radius:6px;font-size:.85em;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:26px 0 40px}
+.legal h1{font-size:34px;margin:36px 0 6px}.legal h2{font-size:21px;margin-top:30px}.legal p.meta{color:var(--muted)}
+.cat{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));padding:8px 0 40px}
+.cat a.item{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);text-decoration:none}
+.cat a.item:hover{border-color:var(--accent)}.cat .item p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--code);color:var(--muted)}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="./"><img src="assets/icon-128.png" width="32" height="32" alt="">OnboardFlow</a>
+<nav><a href="./#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/Primus-Izzy/OnboardFlow">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero">
+  <div>
+    <img src="assets/icon-128.png" width="72" height="72" alt="">
+    <h1>OnboardFlow</h1>
+    <p class="lead">Onboarding and offboarding checklists with due dates and progress in Sheets</p>
+    <div class="btns"><span class="btn primary" aria-disabled="true">Google Workspace Marketplace: coming soon</span><a class="btn" href="https://github.com/Primus-Izzy/OnboardFlow">View source on GitHub</a></div>
+  </div>
+  <div class="shot"><img src="assets/screenshot-1.png" width="1280" height="800" alt="OnboardFlow sidebar in a spreadsheet"></div>
+</div>
+<section><p>OnboardFlow turns a Google Sheets spreadsheet into a simple onboarding and offboarding tracker. Setup creates sheets for employees, checklist templates, tasks and a progress overview, with a standard onboarding and offboarding checklist you can edit.</p><p>To onboard a new employee, enter their name and start date and pick a checklist. OnboardFlow adds the employee and creates every task of the checklist with an assignee role and a due date counted from the start date, for example the welcome-email task on day one.</p><p>Offboarding works the same way from the last working day. The employee is marked Leaving, and Departed once every offboarding task is done.</p><p>Update tasks from the sidebar or straight in the sheet: progress per employee, overdue tasks and the next due date are kept up to date in the Employees sheet and the Progress Dashboard sheet. The sidebar dashboard shows who is being onboarded or offboarded and what is overdue or due this week.</p><p>When you onboard someone with an email address, OnboardFlow sends them a welcome email from your account (you can switch this off, and send it again from the employee card). It is the only email it sends. It only works with the spreadsheet you open it in, and your data never leaves Google.</p></section>
+<section id="features"><h2>Features</h2><div class="grid"><div class="card">One-click setup of Employees, Checklist Templates, Tasks and Progress Dashboard sheets</div><div class="card">Editable onboarding and offboarding checklist templates with assignee roles and day offsets</div><div class="card">Onboarding in one click: every checklist task created with a due date from the start date</div><div class="card">Offboarding from the last working day, with Leaving and Departed statuses</div><div class="card">Task status from the sidebar or the sheet: Pending, In Progress, Completed, Not Needed</div><div class="card">Progress per employee, overdue tasks and next due date kept up to date automatically</div><div class="card">Dashboard of onboarding, offboarding, open and overdue tasks and what is due this week</div><div class="card">Welcome email sent to the new employee from your account, with a clear result and a Send Welcome Email button to repeat it</div><div class="card">Setup never overwrites existing data; IDs are unique and never reused</div></div></section>
+<section id="how"><h2>How to use</h2><ol class="steps"><li>Open a spreadsheet and choose Extensions &gt; OnboardFlow &gt; Setup System.</li><li>Edit the checklists in the Checklist Templates sheet if you want different tasks or offsets.</li><li>Choose Extensions &gt; OnboardFlow &gt; New Employee Onboarding, enter the name, start date and (optionally) email, pick a checklist and start. The welcome email is sent if an address is given.</li><li>Track and update tasks on the Tasks tab, or change the Status column in the Tasks sheet.</li><li>Choose Extensions &gt; OnboardFlow &gt; Employee Offboarding to start offboarding from the last working day.</li><li>Watch progress on the sidebar Dashboard and in the Progress Dashboard sheet.</li></ol></section>
+<section id="install"><h2>Install</h2>
+<p>OnboardFlow is being reviewed for the Google Workspace Marketplace. Until then you can install it from source: the <a href="https://github.com/Primus-Izzy/OnboardFlow#install">README</a> explains how, with or without developer tools.</p></section>
+<section id="permissions"><h2>Permissions</h2>
+<table><thead><tr><th>Google shows</th><th>Why OnboardFlow needs it</th></tr></thead><tbody>
+<tr><td>Display and run third-party web content in prompts and sidebars inside Google applications<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>script.<wbr>container.<wbr>ui</code></td><td>Shows the OnboardFlow menu, the sidebar, the Help dialog and result messages inside Google Sheets.</td></tr>
+<tr><td>Send email as you<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>script.<wbr>send_mail</code></td><td>Sends the welcome email to a new employee from your account when you start onboarding or click Send Welcome Email. It is the only email OnboardFlow sends, and it cannot read your mail.</td></tr>
+<tr><td>View and manage the spreadsheet you use the add-on in<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>spreadsheets.<wbr>currentonly</code></td><td>Creates and updates the Employees, Checklist Templates, Tasks and Progress Dashboard sheets in the spreadsheet where the add-on is used, and reads them for the sidebar. It cannot access any other file.</td></tr>
+</tbody></table>
+<p>Read the <a href="privacy.html">privacy policy</a> for what happens to your data.</p></section>
+<section id="support"><h2>Support</h2><p>Questions, bugs and feature requests: <a href="https://github.com/Primus-Izzy/OnboardFlow/issues">open an issue on GitHub</a>. Contributions are welcome.</p></section>
+</main>
+<footer><div class="wrap">
+OnboardFlow is open source under the MIT License. Not affiliated with or endorsed by Google. Google Sheets and Google Workspace are trademarks of Google LLC.
+<br><a href="https://primus-izzy.github.io/">All add-ons</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · <a href="https://github.com/Primus-Izzy/OnboardFlow/issues">Support</a>
+</div></footer>
+</body>
+</html>
