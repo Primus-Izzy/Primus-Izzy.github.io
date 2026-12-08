@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataBridge: Pull and push data between Google Sheets and your SQL database or API</title>
+<meta name="description" content="Connect Google Sheets to MySQL, PostgreSQL, SQL Server, Oracle or a JSON REST API: pull tables and read-only queries into sheets, push checked changes back in one transaction, and refresh on a schedule.">
+<link rel="icon" href="assets/icon-128.png">
+<style>:root{--accent:hsl(20 65% 42%);--bg:#ffffff;--fg:#1d2330;--muted:#5b6475;--card:#f5f7fa;--line:#e3e7ee;--code:#eef1f6}
+@media (prefers-color-scheme:dark){:root{--bg:#11141a;--fg:#e8ebf1;--muted:#a3abba;--card:#1a1f28;--line:#2a313d;--code:#232a35}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+a{color:var(--accent)}@media (prefers-color-scheme:dark){a{color:color-mix(in srgb,var(--accent) 55%,#fff)}}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+header.top a.home{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:600}
+header.top nav{margin-left:auto;display:flex;gap:18px;font-size:15px}header.top nav a{color:var(--muted);text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr;gap:28px;padding:48px 0 24px}
+@media(min-width:820px){.hero{grid-template-columns:1.05fr .95fr;align-items:center}}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:12px 0}.hero p.lead{font-size:19px;color:var(--muted);margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn[aria-disabled=true]{opacity:.7;cursor:default}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}.shot img{display:block;width:100%;height:auto}
+section{padding:28px 0;border-top:1px solid var(--line)}section h2{font-size:24px;margin:0 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+code{background:var(--code);padding:2px 6px;border-radius:6px;font-size:.85em;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:26px 0 40px}
+.legal h1{font-size:34px;margin:36px 0 6px}.legal h2{font-size:21px;margin-top:30px}.legal p.meta{color:var(--muted)}
+.cat{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));padding:8px 0 40px}
+.cat a.item{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);text-decoration:none}
+.cat a.item:hover{border-color:var(--accent)}.cat .item p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--code);color:var(--muted)}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="./"><img src="assets/icon-128.png" width="32" height="32" alt="">DataBridge</a>
+<nav><a href="./#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/Primus-Izzy/DataBridge">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero">
+  <div>
+    <img src="assets/icon-128.png" width="72" height="72" alt="">
+    <h1>DataBridge</h1>
+    <p class="lead">Pull and push data between Google Sheets and your SQL database or API</p>
+    <div class="btns"><span class="btn primary" aria-disabled="true">Google Workspace Marketplace: coming soon</span><a class="btn" href="https://github.com/Primus-Izzy/DataBridge">View source on GitHub</a></div>
+  </div>
+  <div class="shot"><img src="assets/screenshot-1.png" width="1280" height="800" alt="DataBridge sidebar in a spreadsheet"></div>
+</div>
+<section><p>DataBridge connects a Google Sheets spreadsheet to your own MySQL, PostgreSQL, Microsoft SQL Server or Oracle database through Apps Script&#39;s JDBC service, or to a REST API that returns JSON. Add a connection in the sidebar, test it, and DataBridge lists your tables and views.</p><p>Pull a table, a view or the result of a read-only SQL query into a new sheet. DataBridge only writes into sheets it created, so your own sheets are never cleared or overwritten. Numbers, dates and TRUE/FALSE become real spreadsheet values, while text is kept exactly, so codes with leading zeros and text that starts with = are never changed into numbers or formulas. Queries run read-only and are always rolled back, so a pull can never change your database. From an API, DataBridge finds the list of records in the JSON and turns nested fields into columns.</p><p>Push changes back: insert new rows, update existing ones, or both, matched by the primary key or a column you choose. Check data first to see how many records will be inserted and updated and every problem by row number. The push runs in one transaction, so either every row is saved or none is.</p><p>Keep a sheet up to date with a scheduled pull every few hours, daily or weekly, repeat your last pull or push from the Quick Actions menu, and see every pull and push with its result in the sync history.</p><p>Passwords, tokens and API keys are stored only in the Google account of the person who entered them. They are never written to the spreadsheet or shown to other editors, and they stop being used if anyone changes the server a connection points to. DataBridge has no server of its own: data goes only between your spreadsheet and the database or API you configure.</p></section>
+<section id="features"><h2>Features</h2><div class="grid"><div class="card">Connections to MySQL, PostgreSQL, SQL Server and Oracle (JDBC) and to JSON REST APIs</div><div class="card">Test Connection checks the form without saving and shows the database product and version</div><div class="card">Passwords and API keys stored only in your own Google account and bound to the connection&#39;s server</div><div class="card">Pull tables, views or read-only SQL queries into new sheets, up to 50,000 rows</div><div class="card">Never clears or overwrites your own sheets: pulls only write into sheets DataBridge created</div><div class="card">Advanced options: start row and column, max rows, clear the previous import, header formatting</div><div class="card">Correct types: numbers, dates and TRUE/FALSE become spreadsheet values; text stays exactly as stored</div><div class="card">Pull REST API data with nested fields as columns and ISO dates as dates</div><div class="card">Push with insert, update or update-and-insert, matched by primary key or a chosen column</div><div class="card">Check data before pushing: counts of updates and inserts and every problem by row</div><div class="card">All-or-nothing pushes in one database transaction</div><div class="card">Push to REST APIs as one JSON array or one request per row</div><div class="card">Scheduled pulls every 1-12 hours, daily or weekly in the spreadsheet&#39;s time zone</div><div class="card">Quick Actions: Sync Now, Pull from Database and Push to Database, each confirmed first</div><div class="card">Monitor tab and Sync History with errors, filter, copy to a sheet and clear</div></div></section>
+<section id="how"><h2>How to use</h2><ol class="steps"><li>Allow Google&#39;s Apps Script IP ranges in your database firewall and create a database user for DataBridge (see Help).</li><li>Open a spreadsheet and choose Extensions &gt; DataBridge &gt; Open Data Bridge.</li><li>In the Connect tab click Add Connection, enter the server details and your password, click Test Connection and then Save Connection.</li><li>In the Sync tab choose Pull, the connection and a table or SQL query, keep Into sheet on New sheet… and click Pull data. Pull again into the same sheet to refresh it.</li><li>To send changes back, choose Push, the sheet and the push mode, click Check data and then Push.</li><li>In the Schedule tab choose Hourly, Daily or Weekly and click Set Up Schedule to repeat your last pull automatically.</li><li>Use Extensions &gt; DataBridge &gt; Quick Actions &gt; Sync Now to send your last push and refresh your last pull in one step.</li></ol></section>
+<section id="install"><h2>Install</h2>
+<p>DataBridge is being reviewed for the Google Workspace Marketplace. Until then you can install it from source: the <a href="https://github.com/Primus-Izzy/DataBridge#install">README</a> explains how, with or without developer tools.</p></section>
+<section id="permissions"><h2>Permissions</h2>
+<table><thead><tr><th>Google shows</th><th>Why DataBridge needs it</th></tr></thead><tbody>
+<tr><td>View and manage the spreadsheet you use the add-on in<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>spreadsheets.<wbr>currentonly</code></td><td>Writes pulled data into, and reads the rows to push from, the spreadsheet where you use DataBridge. It cannot access any other spreadsheet.</td></tr>
+<tr><td>Display and run third-party web content in prompts and sidebars inside Google applications<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>script.<wbr>container.<wbr>ui</code></td><td>Shows the DataBridge menu, the sidebar, the Connection Manager, Sync History and Help dialogs and confirmation messages inside Google Sheets.</td></tr>
+<tr><td>Connect to an external service<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>script.<wbr>external_request</code></td><td>Connects to the database servers (through Apps Script&#39;s JDBC service) and the REST APIs that you configure, to read data for pulls and write data for pushes. DataBridge connects only to the hosts you enter.</td></tr>
+<tr><td>Allow the add-on to run when you are not present (triggers)<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>script.<wbr>scriptapp</code></td><td>Creates and removes the time-driven trigger that runs your scheduled pull while the spreadsheet is closed.</td></tr>
+</tbody></table>
+<p>Read the <a href="privacy.html">privacy policy</a> for what happens to your data.</p></section>
+<section id="support"><h2>Support</h2><p>Questions, bugs and feature requests: <a href="https://github.com/Primus-Izzy/DataBridge/issues">open an issue on GitHub</a>. Contributions are welcome.</p></section>
+</main>
+<footer><div class="wrap">
+DataBridge is open source under the MIT License. Not affiliated with or endorsed by Google. Google Sheets and Google Workspace are trademarks of Google LLC.
+<br><a href="https://primus-izzy.github.io/">All add-ons</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · <a href="https://github.com/Primus-Izzy/DataBridge/issues">Support</a>
+</div></footer>
+</body>
+</html>
