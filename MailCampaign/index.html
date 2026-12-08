@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailCampaign: Personalised email campaigns from a Google Sheets list, with segments and scheduling</title>
+<meta name="description" content="Send personalised email campaigns to your Sheets subscriber list: saved segments, merge fields, scheduling, local-time delivery, an opt-out list and a send log.">
+<link rel="icon" href="assets/icon-128.png">
+<style>:root{--accent:hsl(250 65% 42%);--bg:#ffffff;--fg:#1d2330;--muted:#5b6475;--card:#f5f7fa;--line:#e3e7ee;--code:#eef1f6}
+@media (prefers-color-scheme:dark){:root{--bg:#11141a;--fg:#e8ebf1;--muted:#a3abba;--card:#1a1f28;--line:#2a313d;--code:#232a35}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+a{color:var(--accent)}@media (prefers-color-scheme:dark){a{color:color-mix(in srgb,var(--accent) 55%,#fff)}}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+header.top a.home{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:600}
+header.top nav{margin-left:auto;display:flex;gap:18px;font-size:15px}header.top nav a{color:var(--muted);text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr;gap:28px;padding:48px 0 24px}
+@media(min-width:820px){.hero{grid-template-columns:1.05fr .95fr;align-items:center}}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:12px 0}.hero p.lead{font-size:19px;color:var(--muted);margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn[aria-disabled=true]{opacity:.7;cursor:default}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}.shot img{display:block;width:100%;height:auto}
+section{padding:28px 0;border-top:1px solid var(--line)}section h2{font-size:24px;margin:0 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+code{background:var(--code);padding:2px 6px;border-radius:6px;font-size:.85em;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:26px 0 40px}
+.legal h1{font-size:34px;margin:36px 0 6px}.legal h2{font-size:21px;margin-top:30px}.legal p.meta{color:var(--muted)}
+.cat{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));padding:8px 0 40px}
+.cat a.item{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);text-decoration:none}
+.cat a.item:hover{border-color:var(--accent)}.cat .item p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--code);color:var(--muted)}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="./"><img src="assets/icon-128.png" width="32" height="32" alt="">MailCampaign</a>
+<nav><a href="./#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/Primus-Izzy/MailCampaign">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero">
+  <div>
+    <img src="assets/icon-128.png" width="72" height="72" alt="">
+    <h1>MailCampaign</h1>
+    <p class="lead">Personalised email campaigns from a Google Sheets list, with segments and scheduling</p>
+    <div class="btns"><span class="btn primary" aria-disabled="true">Google Workspace Marketplace: coming soon</span><a class="btn" href="https://github.com/Primus-Izzy/MailCampaign">View source on GitHub</a></div>
+  </div>
+  <div class="shot"><img src="assets/screenshot-1.png" width="1280" height="800" alt="MailCampaign sidebar in a spreadsheet"></div>
+</div>
+<section><p>MailCampaign turns a Google Sheets spreadsheet into a small email marketing tool. One click creates sheets for subscribers, campaigns, templates, the send log and the opt-out list.</p><p>Write a subject and a message with merge fields such as {{First Name|there}}, preview it for a real subscriber, send yourself a test, and choose who receives it: everyone, or a saved segment. Segments are built from your own columns (text, numbers, dates, AND or OR) and are re-checked each time you send, so they always follow the sheet.</p><p>Send now or schedule a date and time, or deliver at each subscriber&#39;s own local time from a time zone column. Before anything is sent MailCampaign shows exactly how many addresses will receive it after opted-out, inactive, invalid and duplicate addresses are removed. Each campaign is sent once, within your Google account&#39;s daily mail quota; larger or scheduled campaigns continue automatically every hour.</p><p>Every message has an unsubscribe route and a postal address footer, opt-outs are kept on a permanent list that is checked on every send, and every sent, failed and skipped message is written to the Send Log.</p><p>MailCampaign only works with the spreadsheet you open it in. Your data stays in that spreadsheet; the only thing it sends are the emails you ask for, from your own account.</p></section>
+<section id="features"><h2>Features</h2><div class="grid"><div class="card">One-click setup of subscriber, campaign, template, send log and opt-out sheets; setup never overwrites data</div><div class="card">Saved segments built from your own columns, re-checked at send time</div><div class="card">Merge fields with defaults, a field check and a preview for any real subscriber</div><div class="card">Send yourself a test email before a campaign goes out</div><div class="card">Send now with a confirmation of the exact audience, or schedule a date and time</div><div class="card">Delivery at each subscriber&#39;s own local time from a time zone column</div><div class="card">Each campaign is sent once; large and scheduled campaigns continue within your daily mail quota</div><div class="card">Opt-out list checked on every send, unsubscribe footer and postal address</div><div class="card">Send Log of every sent, failed and skipped message</div><div class="card">Narrow mail permission (script.send_mail): no access to your Gmail</div></div></section>
+<section id="how"><h2>How to use</h2><ol class="steps"><li>Open a spreadsheet and choose Extensions &gt; MailCampaign &gt; Setup Email System.</li><li>Replace the example rows in the Subscribers sheet with your list (Email and Status columns, plus any columns you want to merge or filter on).</li><li>Open Extensions &gt; MailCampaign &gt; Open MailCampaign; on the Subscribers tab build and save a segment and set your sender details.</li><li>On the Create tab write the subject and message with merge fields, check them, send yourself a test email, then create the campaign (optionally scheduled or by local time).</li><li>On the Campaigns tab click Send Now: the confirmation shows exactly who will receive it. Choose View Send Log to see the results.</li></ol></section>
+<section id="install"><h2>Install</h2>
+<p>MailCampaign is being reviewed for the Google Workspace Marketplace. Until then you can install it from source: the <a href="https://github.com/Primus-Izzy/MailCampaign#install">README</a> explains how, with or without developer tools.</p></section>
+<section id="permissions"><h2>Permissions</h2>
+<table><thead><tr><th>Google shows</th><th>Why MailCampaign needs it</th></tr></thead><tbody>
+<tr><td>View and manage the spreadsheet you use the add-on in<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>spreadsheets.<wbr>currentonly</code></td><td>Reads the subscribers and templates and writes campaigns, the Send Log and the Unsubscribed list in the spreadsheet where the add-on is used. It cannot access any other file.</td></tr>
+<tr><td>Display and run third-party web content in prompts and sidebars inside Google applications<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>script.<wbr>container.<wbr>ui</code></td><td>Shows the MailCampaign menu and sidebar inside Google Sheets.</td></tr>
+<tr><td>Send email as you<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>script.<wbr>send_mail</code></td><td>Sends the user&#39;s campaigns and test emails from the user&#39;s account through Apps Script&#39;s mail service. The add-on cannot read any mail.</td></tr>
+<tr><td>Allow the add-on to run when you are not present (triggers)<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>script.<wbr>scriptapp</code></td><td>Creates and removes the hourly time-driven trigger that sends scheduled, continued and local-time campaigns.</td></tr>
+<tr><td>See your primary Google Account email address<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>userinfo.<wbr>email</code></td><td>Reads the user&#39;s email address for the unsubscribe-by-reply instruction, to send test emails to the user and to record which account scheduled a campaign.</td></tr>
+</tbody></table>
+<p>Read the <a href="privacy.html">privacy policy</a> for what happens to your data.</p></section>
+<section id="support"><h2>Support</h2><p>Questions, bugs and feature requests: <a href="https://github.com/Primus-Izzy/MailCampaign/issues">open an issue on GitHub</a>. Contributions are welcome.</p></section>
+</main>
+<footer><div class="wrap">
+MailCampaign is open source under the MIT License. Not affiliated with or endorsed by Google. Google Sheets and Google Workspace are trademarks of Google LLC.
+<br><a href="https://primus-izzy.github.io/">All add-ons</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · <a href="https://github.com/Primus-Izzy/MailCampaign/issues">Support</a>
+</div></footer>
+</body>
+</html>
