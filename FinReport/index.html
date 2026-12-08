@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinReport: Financial statements, comparisons, trial balance, budget and tax from your sheet</title>
+<meta name="description" content="Turn transactions in Google Sheets into an Income Statement, Balance Sheet and Cash Flow, plus comparisons, trial balance, budget vs actual and tax summary.">
+<link rel="icon" href="assets/icon-128.png">
+<style>:root{--accent:hsl(348 65% 42%);--bg:#ffffff;--fg:#1d2330;--muted:#5b6475;--card:#f5f7fa;--line:#e3e7ee;--code:#eef1f6}
+@media (prefers-color-scheme:dark){:root{--bg:#11141a;--fg:#e8ebf1;--muted:#a3abba;--card:#1a1f28;--line:#2a313d;--code:#232a35}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+a{color:var(--accent)}@media (prefers-color-scheme:dark){a{color:color-mix(in srgb,var(--accent) 55%,#fff)}}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+header.top a.home{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:600}
+header.top nav{margin-left:auto;display:flex;gap:18px;font-size:15px}header.top nav a{color:var(--muted);text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr;gap:28px;padding:48px 0 24px}
+@media(min-width:820px){.hero{grid-template-columns:1.05fr .95fr;align-items:center}}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:12px 0}.hero p.lead{font-size:19px;color:var(--muted);margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn[aria-disabled=true]{opacity:.7;cursor:default}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}.shot img{display:block;width:100%;height:auto}
+section{padding:28px 0;border-top:1px solid var(--line)}section h2{font-size:24px;margin:0 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+code{background:var(--code);padding:2px 6px;border-radius:6px;font-size:.85em;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:26px 0 40px}
+.legal h1{font-size:34px;margin:36px 0 6px}.legal h2{font-size:21px;margin-top:30px}.legal p.meta{color:var(--muted)}
+.cat{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));padding:8px 0 40px}
+.cat a.item{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);text-decoration:none}
+.cat a.item:hover{border-color:var(--accent)}.cat .item p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--code);color:var(--muted)}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="./"><img src="assets/icon-128.png" width="32" height="32" alt="">FinReport</a>
+<nav><a href="./#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/Primus-Izzy/FinReport">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero">
+  <div>
+    <img src="assets/icon-128.png" width="72" height="72" alt="">
+    <h1>FinReport</h1>
+    <p class="lead">Financial statements, comparisons, trial balance, budget and tax from your sheet</p>
+    <div class="btns"><span class="btn primary" aria-disabled="true">Google Workspace Marketplace: coming soon</span><a class="btn" href="https://github.com/Primus-Izzy/FinReport">View source on GitHub</a></div>
+  </div>
+  <div class="shot"><img src="assets/screenshot-1.png" width="1280" height="800" alt="FinReport sidebar in a spreadsheet"></div>
+</div>
+<section><p>FinReport turns a simple list of transactions in Google Sheets into financial reports: an Income Statement, a Balance Sheet and a Cash Flow Statement, plus a comparative report (this month against last month, year to date against the same period a year earlier), a trial balance, budget against actual, and a tax summary. It is made for small businesses, freelancers and non-profits that keep their books in a spreadsheet.</p><p>One click creates a Transactions sheet and a Chart of Accounts with common accounts. A few example rows, marked as examples, show how to record sales, expenses, credit card purchases, equipment, loans and owner investments. Enter each transaction with a date, a category from the chart, an amount (positive for money in, negative for money out) and the account the money moved through.</p><p>Every transaction is posted to both sides, so the trial balance and the Balance Sheet agree. Nothing is ever plugged in: a row whose category or account is not in the Chart of Accounts is named, and the report says it is out of balance and by how much. Retained earnings carry over between fiscal years, and the Cash Flow Statement separates operating, investing and financing activities and reconciles to your cash balance. A percentage against a zero or missing base is shown as n/a, never invented.</p><p>Choose the reporting currency from a list of 42 fiat and crypto currencies, set your company name, fiscal year start and date format, nominate the account that holds your tax, and save any report as a PDF in a FinReport Exports folder in your Google Drive. FinReport reports on what you recorded: it does not add tax or prices to anything.</p><p>FinReport works only in the spreadsheet you open it in. Your data stays in your Google account and is never sent anywhere.</p></section>
+<section id="features"><h2>Features</h2><div class="grid"><div class="card">One-click setup of a Transactions sheet and a Chart of Accounts; existing sheets are never overwritten</div><div class="card">Income Statement for any period, with refunds reducing the totals</div><div class="card">Balance Sheet as of any date with retained earnings, current-year net income and an honest out-of-balance report</div><div class="card">Cash Flow Statement with operating, investing and financing activities and opening and closing cash</div><div class="card">Comparative report: month against month and fiscal year to date against the prior year, with n/a instead of invented figures</div><div class="card">Trial balance with debit and credit columns and every unclassified row listed</div><div class="card">Budget vs actual from a Budget sheet you fill in yourself</div><div class="card">Tax summary from the amounts actually posted to the account you nominate</div><div class="card">Reporting currency picker and company name, fiscal year start and date format settings</div><div class="card">Save any report as a PDF in your Google Drive, rendered without calling any other server</div></div></section>
+<section id="how"><h2>How to use</h2><ol class="steps"><li>Open a spreadsheet and choose Extensions &gt; FinReport &gt; Initialize FinReport.</li><li>Replace the rows marked &quot;Example&quot; with your own transactions: a date, a category from the Chart of Accounts, an amount (positive for money in, negative for money out) and the account the money moved through (empty means Cash).</li><li>Choose Extensions &gt; FinReport &gt; Open FinReport, pick a report type and a period (or an as-of date) and click Generate Report.</li><li>Use Create empty Budget sheet and enter your own budget per account to get Budget vs Actual; open Settings to choose the tax account for the Tax Summary.</li><li>Click Save as PDF in Drive to save the report you just generated; a link to the file appears in the sidebar.</li><li>Open Settings to choose the reporting currency, company name, fiscal year start and date format.</li></ol></section>
+<section id="install"><h2>Install</h2>
+<p>FinReport is being reviewed for the Google Workspace Marketplace. Until then you can install it from source: the <a href="https://github.com/Primus-Izzy/FinReport#install">README</a> explains how, with or without developer tools.</p></section>
+<section id="permissions"><h2>Permissions</h2>
+<table><thead><tr><th>Google shows</th><th>Why FinReport needs it</th></tr></thead><tbody>
+<tr><td>See, edit, create, and delete only the specific Google Drive files the add-on uses<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>drive.<wbr>file</code></td><td>Saves the report PDFs you export to a FinReport Exports folder in your Google Drive. FinReport can only access files and folders it created; it cannot see your other Drive files.</td></tr>
+<tr><td>Display and run third-party web content in prompts and sidebars inside Google applications<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>script.<wbr>container.<wbr>ui</code></td><td>Shows the FinReport menu, the sidebar, the Settings sidebar and result messages inside Google Sheets.</td></tr>
+<tr><td>View and manage the spreadsheet you use the add-on in<br><code>https:/<wbr>/<wbr>www.<wbr>googleapis.<wbr>com/<wbr>auth/<wbr>spreadsheets.<wbr>currentonly</code></td><td>Reads the Transactions, Chart of Accounts and Budget sheets and writes the report sheets in the spreadsheet where the add-on is used. It cannot access any other spreadsheet.</td></tr>
+</tbody></table>
+<p>Read the <a href="privacy.html">privacy policy</a> for what happens to your data.</p></section>
+<section id="support"><h2>Support</h2><p>Questions, bugs and feature requests: <a href="https://github.com/Primus-Izzy/FinReport/issues">open an issue on GitHub</a>. Contributions are welcome.</p></section>
+</main>
+<footer><div class="wrap">
+FinReport is open source under the MIT License. Not affiliated with or endorsed by Google. Google Sheets and Google Workspace are trademarks of Google LLC.
+<br><a href="https://primus-izzy.github.io/">All add-ons</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · <a href="https://github.com/Primus-Izzy/FinReport/issues">Support</a>
+</div></footer>
+</body>
+</html>
